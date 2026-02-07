@@ -25,7 +25,7 @@ export interface Equipment {
   internalLabel?: string;
   color?: string;
   featuresList: string[];
-  
+
   // Detalle Hardware
   hasScreen: boolean;
   screenDetails?: { brand: string; model: string; serial: string; specs: string };
@@ -33,7 +33,7 @@ export interface Equipment {
   keyboardDetails?: { brand: string; model: string; serial: string; language: string };
   hasBattery: boolean;
   batteryDetails?: { brand: string; model: string; serial: string; capacity: string };
-  
+
   // Periféricos
   hasPeripherals: boolean;
   peripherals: Peripheral[];
@@ -96,6 +96,15 @@ export interface Employee {
   createdAt: string;
 }
 
+export interface SatelliteChip {
+  id: string;
+  type: 'Iridium' | 'Inmarsat';
+  number: string;
+  status: 'Disponible' | 'Prestado' | 'Mantenimiento' | 'Baja';
+  plan?: string;
+  notes?: string;
+}
+
 export interface LoanItem {
   equipmentId: string;
   serialNumber: string;
@@ -103,6 +112,7 @@ export interface LoanItem {
   brand: string;
   model: string;
   chipNumber: string;
+  chipId?: string; // New field for linked chip
   exitCondition: 'Excelente' | 'Bueno' | 'Regular' | 'Con observaciones';
   exitObservations?: string;
   accessories: string[];
@@ -112,6 +122,9 @@ export interface LoanItem {
   returnAccessories?: string[];
   requiresMaintenance?: 'No' | 'Preventivo' | 'Correctivo' | 'Urgente';
   maintenanceDetails?: string;
+  // Devolución parcial
+  isDeviceReturned?: boolean;
+  isChipReturned?: boolean;
 }
 
 export interface LoanIncident {
@@ -130,7 +143,7 @@ export interface Loan {
   loanDate: string;
   exitTime: string;
   status: 'active' | 'returned' | 'cancelled';
-  
+
   // Solicitante
   solicitante: {
     nombre: string;
@@ -140,7 +153,7 @@ export interface Loan {
     telefono: string;
     email: string;
   };
-  
+
   // Responsable que entrega (Inventario DNI)
   entregaResponsable: {
     nombre: string;

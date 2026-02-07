@@ -15,20 +15,26 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
   const [error, setError] = useState('');
   const navigate = useNavigate();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
 
-    const users = storage.getUsers();
-    // Búsqueda insensible a mayúsculas para el nombre de usuario
-    const user = users.find(u => u.username.toLowerCase() === username.toLowerCase().trim());
+    try {
+      const users = await storage.getUsers();
+      // Búsqueda insensible a mayúsculas para el nombre de usuario
+      const user = users.find(u => u.username.toLowerCase() === username.toLowerCase().trim());
 
-    if (user && user.password === password) {
-      storage.setCurrentUser(user);
-      onLogin(user);
-      navigate('/');
-    } else {
-      setError('Credenciales incorrectas. Verifique su usuario y contraseña.');
+      // En un entorno real, validación debería ser en backend, pero mantenemos lógica de compatibilidad
+      if (user && user.password === password) {
+        storage.setCurrentUser(user);
+        onLogin(user);
+        navigate('/');
+      } else {
+        setError('Credenciales incorrectas. Verifique su usuario y contraseña.');
+      }
+    } catch (err) {
+      console.error('Login error:', err);
+      setError('Error de conexión al servidor.');
     }
   };
 
@@ -51,13 +57,13 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
                 {error}
               </div>
             )}
-            
+
             <div>
               <label className="block text-sm font-semibold text-slate-700 mb-2 uppercase tracking-wider text-[10px]">ID de Acceso Oficial</label>
               <div className="relative">
                 <UserIcon className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
-                <input 
-                  type="text" 
+                <input
+                  type="text"
                   required
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
@@ -74,8 +80,8 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
               </div>
               <div className="relative">
                 <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
-                <input 
-                  type="password" 
+                <input
+                  type="password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -85,7 +91,7 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
               </div>
             </div>
 
-            <button 
+            <button
               type="submit"
               className="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-5 rounded-2xl shadow-xl shadow-blue-200 transition-all flex items-center justify-center gap-2 group"
             >
@@ -101,7 +107,7 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
               <div>
                 <p className="text-[10px] font-bold text-indigo-600 uppercase tracking-widest mb-1">Acceso Maestro Inicial:</p>
                 <p className="text-[11px] text-indigo-900 font-medium">
-                  Usuario: <span className="font-bold underline">admin.pro.001</span><br/>
+                  Usuario: <span className="font-bold underline">admin.pro.001</span><br />
                   Pass: <span className="font-bold underline">Admin123</span>
                 </p>
               </div>

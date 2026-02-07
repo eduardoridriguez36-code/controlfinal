@@ -1,12 +1,12 @@
 
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { 
-  LayoutDashboard, 
-  Users, 
-  Laptop, 
-  ArrowUpRight, 
-  ArrowDownLeft, 
+import {
+  LayoutDashboard,
+  Users,
+  Laptop,
+  ArrowUpRight,
+  ArrowDownLeft,
   UserPlus,
   Box,
   ChevronDown,
@@ -30,7 +30,7 @@ interface SidebarProps {
 
 interface MenuItem {
   name: string;
-  moduleName: string; 
+  moduleName: string;
   icon: any;
   path: string;
   subItems?: { name: string; path: string; icon?: any }[];
@@ -84,6 +84,7 @@ const Sidebar: React.FC<SidebarProps> = ({ user }) => {
       path: '/equipment',
       subItems: [
         { name: 'Inventario Global', path: '/equipment', icon: Tag },
+        { name: 'Chips Satelitales', path: '/chips', icon: Box },
         { name: 'Nuevo Equipo', path: '/equipment?v=new', icon: UserPlus },
       ]
     },
@@ -108,7 +109,7 @@ const Sidebar: React.FC<SidebarProps> = ({ user }) => {
     }
   ];
 
-  const visibleMenu = menuStructure.filter(item => 
+  const visibleMenu = menuStructure.filter(item =>
     user.role === 'Administrador' || user.accessibleModules.includes(item.moduleName)
   );
 
@@ -136,11 +137,10 @@ const Sidebar: React.FC<SidebarProps> = ({ user }) => {
             <div key={item.name} className="space-y-1 mb-2">
               <button
                 onClick={() => toggleMenu(item.name)}
-                className={`w-full flex items-center justify-between px-4 py-3 rounded-2xl transition-all duration-200 group ${
-                  hasActiveChild
+                className={`w-full flex items-center justify-between px-4 py-3 rounded-2xl transition-all duration-200 group ${hasActiveChild
                     ? 'bg-blue-50 text-[#1e3a8a]'
                     : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'
-                }`}
+                  }`}
               >
                 <div className="flex items-center gap-3">
                   <Icon className={`w-5 h-5 ${hasActiveChild ? 'text-[#1e3a8a]' : 'text-slate-400 group-hover:text-slate-600'}`} />
@@ -157,11 +157,10 @@ const Sidebar: React.FC<SidebarProps> = ({ user }) => {
                       <Link
                         key={sub.name}
                         to={sub.path}
-                        className={`flex items-center gap-3 px-4 py-2.5 rounded-xl text-[12px] font-bold transition-all ${
-                          isActive 
-                            ? 'bg-[#1e3a8a] text-white shadow-md' 
+                        className={`flex items-center gap-3 px-4 py-2.5 rounded-xl text-[12px] font-bold transition-all ${isActive
+                            ? 'bg-[#1e3a8a] text-white shadow-md'
                             : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'
-                        }`}
+                          }`}
                       >
                         {sub.name}
                       </Link>

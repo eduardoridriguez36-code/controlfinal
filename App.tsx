@@ -11,18 +11,19 @@ import ReturnsPage from './pages/Returns';
 import Profile from './pages/Profile';
 import Sidebar from './components/Sidebar';
 import Navbar from './components/Navbar';
+import ChipsInventory from './pages/ChipsInventory';
 import { storage } from './services/storage';
 import { User } from './types';
 
 // Componente para proteger rutas basándose en accessibleModules
 const ModuleGuard: React.FC<{ user: User, module: string, children: React.ReactNode }> = ({ user, module, children }) => {
   const hasAccess = user.accessibleModules.includes(module) || user.role === 'Administrador';
-  
+
   if (!hasAccess) {
     console.warn(`Acceso Denegado al módulo: ${module}`);
     return <Navigate to="/" state={{ error: "Acceso Denegado: No cuenta con permisos para este módulo." }} />;
   }
-  
+
   return <>{children}</>;
 };
 
@@ -52,7 +53,7 @@ const App: React.FC = () => {
     <Router>
       <Routes>
         <Route path="/login" element={user ? <Navigate to="/" /> : <Login onLogin={setUser} />} />
-        
+
         {/* Rutas Protegidas */}
         <Route
           path="/*"
@@ -65,37 +66,43 @@ const App: React.FC = () => {
                   <main className="flex-1 overflow-x-hidden overflow-y-auto p-4 md:p-8">
                     <Routes>
                       <Route path="/" element={<Dashboard />} />
-                      
+
                       <Route path="/employees" element={
                         <ModuleGuard user={user} module="Personal">
                           <Employees />
                         </ModuleGuard>
                       } />
-                      
+
                       <Route path="/equipment" element={
                         <ModuleGuard user={user} module="Inventario">
                           <EquipmentPage />
                         </ModuleGuard>
                       } />
-                      
+
+                      <Route path="/chips" element={
+                        <ModuleGuard user={user} module="Inventario">
+                          <ChipsInventory />
+                        </ModuleGuard>
+                      } />
+
                       <Route path="/loans" element={
                         <ModuleGuard user={user} module="Préstamos">
                           <LoansPage user={user} />
                         </ModuleGuard>
                       } />
-                      
+
                       <Route path="/returns" element={
                         <ModuleGuard user={user} module="Devoluciones">
                           <ReturnsPage />
                         </ModuleGuard>
                       } />
-                      
+
                       <Route path="/users" element={
                         <ModuleGuard user={user} module="Configuración">
                           <Register />
                         </ModuleGuard>
                       } />
-                      
+
                       <Route path="/profile" element={<Profile user={user} onUpdate={setUser} />} />
                       <Route path="*" element={<Navigate to="/" />} />
                     </Routes>
